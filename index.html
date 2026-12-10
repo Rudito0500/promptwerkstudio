@@ -149,6 +149,22 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opac
 @media(hover:none),(max-width:860px){.cur{display:none}}
 @media(max-width:860px){.tally{left:16px;right:96px;bottom:28px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}}
+
+/* v9 per ChatGPT+Gemini review */
+.calc label{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px;color:#BFD6CD;margin-bottom:16px}
+.calc input{grid-column:1/3;accent-color:#5BE3A8;width:100%}
+.calc output{font-family:Sora,sans-serif;color:#fff;font-weight:600}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;padding-top:20px;border-top:1px solid var(--line-d)}
+.res b{display:block;font-family:Sora,sans-serif;font-size:40px;line-height:1;color:var(--mint)}.res span{font-size:13px;color:#8FB1A5}
+.note{font-size:13px!important;color:#8FB1A5!important;margin-top:16px}
+.dl{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:6px}.dl li{font-size:14px;color:#BFD6CD;padding-left:22px;position:relative}
+.dl li:before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:3px;background:var(--mint)}
+.vgs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.vg{border:1px solid #ffffff14;border-radius:var(--r);padding:32px;background:linear-gradient(180deg,#0E3329,#0A2822)}
+.tag{font-family:Sora,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);margin-bottom:20px}
+.ba{display:grid;gap:16px}.ba span{display:inline-block;font-family:Sora,sans-serif;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;background:#ffffff14;color:#BFD6CD;margin-bottom:8px}
+.ba span.a{background:var(--mint);color:var(--dark)}
+@media(max-width:860px){.vgs{grid-template-columns:1fr}}
 /* motion */
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes drift{50%{transform:translate(-60px,-40px) scale(1.1)}}
@@ -183,36 +199,35 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opac
     <div class="herogrid"><div>
     <div class="eyebrow">Promptwerk Studio</div>
     <h1>Cutting your costs by <em>cutting your clicks.</em></h1>
-    <p class="hook">If you click it, <em>we can automate it.</em></p>
-    <p class="lead">Power Apps, Power Automate, RPA bots and clear user guides for teams still running on Excel and email.</p>
+    <p class="lead">If you click it, we can automate it: Microsoft 365 apps, RPA bots and role-based SOPs for teams still running on Excel and email.</p>
     <div class="btns">
       <a class="btn btn-main" href="#contact">Get a free plan<svg><use href="#ar"/></svg></a>
       <a class="btn btn-alt" href="#services">See services</a>
     </div>
     <div class="proof"><div><b>4 yrs</b><span>building ops systems</span></div><div><b>3</b><span>fixed-price services</span></div><div><b>EN · AR</b><span>bilingual</span></div></div>
     </div>
-    <div class="panel" aria-hidden="true">
-      <div class="ph"><i></i><i></i><i></i><span>Daily clicks</span></div>
-      <div class="big"><span id="cnt">1,240</span><small>clicks / day</small></div>
-      <div class="bar"><div id="bar"></div></div>
-      <div class="rows"><div><span>Copy order to portal</span><em id="r1">manual</em></div><div><span>Update Excel tracker</span><em id="r2">manual</em></div><div><span>Send status email</span><em id="r3">manual</em></div></div>
-      <div class="saved">Saved <b id="hrs">0</b> h / week</div>
+    <div class="panel calc">
+      <div class="ph"><i></i><i></i><i></i><span>What is clicking costing you?</span></div>
+      <label>Times a day the task is done<input id="q1" type="range" min="5" max="300" value="60"><output id="o1">60</output></label>
+      <label>Minutes each time<input id="q2" type="range" min="1" max="20" value="4"><output id="o2">4</output></label>
+      <label>Hourly cost of staff ($)<input id="q3" type="range" min="3" max="60" value="12"><output id="o3">12</output></label>
+      <div class="res"><div><b id="h">20</b><span>hours / week</span></div><div><b id="m">$1,040</b><span>per month</span></div></div>
+      <p class="note">Your numbers, your estimate. We plan to automate most of it.</p>
     </div>
   </div></div>
 </div>
 
-<div class="band" aria-hidden="true"><div class="track"><span class="x">Copy</span><span class="ok">Automated</span><span class="x">Paste</span><span class="ok">Automated</span><span class="x">Click</span><span class="ok">Automated</span><span class="x">Export</span><span class="ok">Automated</span><span class="x">Re-type</span><span class="ok">Automated</span><span class="x">Email</span><span class="ok">Automated</span><span class="x">Click again</span><span class="ok">Automated</span><span class="x">Repeat</span><span class="ok">Automated</span><span class="x">Copy</span><span class="ok">Automated</span><span class="x">Paste</span><span class="ok">Automated</span><span class="x">Click</span><span class="ok">Automated</span><span class="x">Export</span><span class="ok">Automated</span><span class="x">Re-type</span><span class="ok">Automated</span><span class="x">Email</span><span class="ok">Automated</span><span class="x">Click again</span><span class="ok">Automated</span><span class="x">Repeat</span><span class="ok">Automated</span></div></div>
 <section id="services" class="dark alt"><div class="wrap">
   <div class="head"><div class="eyebrow">Services</div><h2>What <em>we build.</em></h2><p class="lead">Fixed price, agreed before we start. Every project begins with a one-page plan.</p></div>
   <div class="grid">
     <a class="card" href="#contact"><img src="img/01_power_apps_desk.png" alt="Power Apps booking desk sample"><div class="b">
-      <h3>Power Apps + Power Automate</h3><p>Replace your Excel tracker with a simple app, approvals and alerts on your own Microsoft 365.</p>
+      <h3>Power Apps + Power Automate</h3><p>Replace your Excel tracker with a simple app, approvals and alerts on your own Microsoft 365.</p><ul class="dl"><li>Working app on your Microsoft 365</li><li>Approval and alert flows</li><li>Handover guide</li></ul>
       <div class="price"><b>From $30</b><span>3–14 days</span></div></div></a>
     <a class="card" href="#contact"><img src="img/02_click_bot.png" alt="RPA click bot sample"><div class="b">
-      <h3>RPA click bots</h3><p>Record your screen once. We turn the daily clicks into a bot that runs error-free, with a full run log.</p>
+      <h3>RPA click bots</h3><p>Record your screen once. We turn the daily clicks into a bot that runs error-free, with a full run log.</p><ul class="dl"><li>Configured bot</li><li>Run and error log</li><li>Safe stops on exceptions</li></ul>
       <div class="price"><b>From $35</b><span>3–10 days</span></div></div></a>
     <a class="card" href="#contact"><img src="img/03_user_guide.png" alt="User guide sample"><div class="b">
-      <h3>SOPs and user guides</h3><p>Step-by-step guides with annotated screenshots, per role, plus short training videos.</p>
+      <h3>SOPs and user guides</h3><p>Step-by-step guides with annotated screenshots, per role, plus short training videos.</p><ul class="dl"><li>Role-based guides</li><li>Annotated screenshots</li><li>PDF + Word, optional videos</li></ul>
       <div class="price"><b>From $25</b><span>3–7 days</span></div></div></a>
   </div>
 </div></section>
@@ -227,13 +242,16 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opac
 </div></section>
 
 <section id="why" class="dark"><div class="wrap">
-  <div class="head"><div class="eyebrow">Why us</div><h2>Built by <em>an operations mind.</em></h2><p class="lead">A chemical engineer turned automation builder, with 4 years building the systems operations teams actually use.</p></div>
-  <div class="pts">
-    <div class="pt"><h3>AI-assisted, human-checked</h3><p>Fast to build, checked before you see it.</p></div>
-    <div class="pt"><h3>Real operations experience</h3><p>Booking desks, trackers and bots for logistics teams.</p></div>
-    <div class="pt"><h3>Your data stays yours</h3><p>Built inside your own Microsoft 365 or machine.</p></div>
-    <div class="pt"><h3>Safe by design</h3><p>Bots never pay, submit money or delete without your rules.</p></div>
+  <div class="head"><div class="eyebrow">Why us</div><h2>What changes <em>after us.</em></h2><p class="lead">A chemical engineer turned automation builder, with 4 years building the systems operations teams actually use.</p></div>
+  <div class="vgs">
+    <div class="vg"><div class="tag">WORKFLOW 001 · booking desk</div>
+      <div class="ba"><div><span>Before</span><p>Orders arrive by email, typed into Excel, status sent by hand, nobody sees the full queue.</p></div>
+      <div><span class="a">After</span><p>Power App on Microsoft 365: one queue, approvals in a tap, alerts sent by Power Automate, full history.</p></div></div></div>
+    <div class="vg"><div class="tag">WORKFLOW 002 · portal data entry</div>
+      <div class="ba"><div><span>Before</span><p>14 fields copied from a PDF into a web portal, one order at a time, typos found later.</p></div>
+      <div><span class="a">After</span><p>Bot reads the file, fills the portal, checks totals and logs every run. It stops before any payment.</p></div></div></div>
   </div>
+  <p class="note" style="margin-top:24px">Illustrative workflows based on real operations work. Client data is never shown.</p>
 </div></section>
 
 <section id="contact" class="dark alt"><div class="wrap">
@@ -257,19 +275,10 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opac
 const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.head,.card,.step,.pt,.cta').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%3)*.1+'s';o.observe(el)});
 
-const C=document.getElementById('cnt'),B=document.getElementById('bar'),H=document.getElementById('hrs'),R=['r1','r2','r3'].map(i=>document.getElementById(i));
-function run(){let t=0;R.forEach(r=>{r.textContent='manual';r.classList.remove('on')});const st=performance.now();
- (function f(n){const k=Math.min((n-st)/3200,1),e=1-Math.pow(1-k,3),v=Math.round(1240*(1-e));C.textContent=v.toLocaleString('en');B.style.width=(100*(1-e))+'%';H.textContent=Math.round(12*e);
-  R.forEach((r,i)=>{if(e>(i+1)/3.4&&!r.classList.contains('on')){r.textContent='automated';r.classList.add('on')}});
-  if(k<1)requestAnimationFrame(f);else setTimeout(run,3500)})(st)}
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(run,900);else{C.textContent='0';B.style.width='0';H.textContent='12';R.forEach(r=>{r.textContent='automated';r.classList.add('on')})}
-</script>
-<div class="cur" id="cur"></div><div class="tally" id="tally">You clicked <b id="tn">0</b> times. <b>We'd automate that.</b></div>
-<script>
-const cu=document.getElementById('cur'),ta=document.getElementById('tally'),tn=document.getElementById('tn');let n=0;
-addEventListener('mousemove',e=>{cu.style.left=e.clientX+'px';cu.style.top=e.clientY+'px';cu.classList.toggle('big',!!e.target.closest('a,.card,.pt'))});
-addEventListener('click',e=>{const r=document.createElement('div');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),650);
- n++;tn.textContent=n;ta.classList.add('on')});
+const q=[1,2,3].map(i=>document.getElementById('q'+i)),o=[1,2,3].map(i=>document.getElementById('o'+i));
+function calc(){q.forEach((x,i)=>o[i].textContent=x.value);const hw=q[0].value*q[1].value*5/60;document.getElementById('h').textContent=Math.round(hw);
+document.getElementById('m').textContent='$'+Math.round(hw*4.33*q[2].value).toLocaleString('en')}
+q.forEach(x=>x.addEventListener('input',calc));calc();
 </script>
 </body>
 </html>
