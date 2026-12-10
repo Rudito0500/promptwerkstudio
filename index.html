@@ -133,6 +133,22 @@ em{color:var(--mint)!important}
 h2 em,.hook em{background:linear-gradient(90deg,var(--mint),#B8F5DA);-webkit-background-clip:text;background-clip:text;color:transparent!important}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .btn-alt{color:#fff!important}
+
+/* v8 signature: the page is about clicks */
+.band{overflow:hidden;border-top:1px solid #ffffff14;border-bottom:1px solid #ffffff14;background:#04191500;padding:28px 0;white-space:nowrap}
+.track{display:inline-flex;gap:40px;animation:mq 38s linear infinite;font-family:Sora,sans-serif;font-weight:700;font-size:clamp(34px,5vw,64px);letter-spacing:-.03em}
+.band .x{color:transparent;-webkit-text-stroke:1.5px #ffffff40;text-decoration:line-through;text-decoration-color:var(--mint);text-decoration-thickness:4px}
+.band .ok{color:var(--mint)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;border:2px solid var(--mint);border-radius:50%;pointer-events:none;z-index:60;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode:normal}
+.cur.big{width:56px;height:56px;background:#5BE3A822}
+.rip{position:fixed;width:12px;height:12px;border-radius:50%;border:2px solid var(--mint);pointer-events:none;z-index:59;transform:translate(-50%,-50%);animation:rip .6s ease-out forwards}
+@keyframes rip{to{width:90px;height:90px;opacity:0}}
+.tally{position:fixed;left:24px;bottom:24px;z-index:30;background:#0B2E27;border:1px solid #5BE3A855;color:#fff;border-radius:999px;padding:12px 20px;font-family:Sora,sans-serif;font-size:14px;box-shadow:0 12px 32px #00000055;opacity:0;transform:translateY(12px);transition:all .4s}
+.tally.on{opacity:1;transform:none}.tally b{color:var(--mint)}
+@media(hover:none),(max-width:860px){.cur{display:none}}
+@media(max-width:860px){.tally{left:16px;right:96px;bottom:28px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}
 /* motion */
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes drift{50%{transform:translate(-60px,-40px) scale(1.1)}}
@@ -185,6 +201,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opac
   </div></div>
 </div>
 
+<div class="band" aria-hidden="true"><div class="track"><span class="x">Copy</span><span class="ok">Automated</span><span class="x">Paste</span><span class="ok">Automated</span><span class="x">Click</span><span class="ok">Automated</span><span class="x">Export</span><span class="ok">Automated</span><span class="x">Re-type</span><span class="ok">Automated</span><span class="x">Email</span><span class="ok">Automated</span><span class="x">Click again</span><span class="ok">Automated</span><span class="x">Repeat</span><span class="ok">Automated</span><span class="x">Copy</span><span class="ok">Automated</span><span class="x">Paste</span><span class="ok">Automated</span><span class="x">Click</span><span class="ok">Automated</span><span class="x">Export</span><span class="ok">Automated</span><span class="x">Re-type</span><span class="ok">Automated</span><span class="x">Email</span><span class="ok">Automated</span><span class="x">Click again</span><span class="ok">Automated</span><span class="x">Repeat</span><span class="ok">Automated</span></div></div>
 <section id="services" class="dark alt"><div class="wrap">
   <div class="head"><div class="eyebrow">Services</div><h2>What <em>we build.</em></h2><p class="lead">Fixed price, agreed before we start. Every project begins with a one-page plan.</p></div>
   <div class="grid">
@@ -246,6 +263,13 @@ function run(){let t=0;R.forEach(r=>{r.textContent='manual';r.classList.remove('
   R.forEach((r,i)=>{if(e>(i+1)/3.4&&!r.classList.contains('on')){r.textContent='automated';r.classList.add('on')}});
   if(k<1)requestAnimationFrame(f);else setTimeout(run,3500)})(st)}
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(run,900);else{C.textContent='0';B.style.width='0';H.textContent='12';R.forEach(r=>{r.textContent='automated';r.classList.add('on')})}
+</script>
+<div class="cur" id="cur"></div><div class="tally" id="tally">You clicked <b id="tn">0</b> times. <b>We'd automate that.</b></div>
+<script>
+const cu=document.getElementById('cur'),ta=document.getElementById('tally'),tn=document.getElementById('tn');let n=0;
+addEventListener('mousemove',e=>{cu.style.left=e.clientX+'px';cu.style.top=e.clientY+'px';cu.classList.toggle('big',!!e.target.closest('a,.card,.pt'))});
+addEventListener('click',e=>{const r=document.createElement('div');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),650);
+ n++;tn.textContent=n;ta.classList.add('on')});
 </script>
 </body>
 </html>
