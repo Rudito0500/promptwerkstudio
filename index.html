@@ -114,6 +114,25 @@ footer img{height:56px}
 .saved{margin-top:16px;font-family:Sora,sans-serif;font-size:15px;color:var(--mint)}
 .step .n{font-family:Sora,sans-serif;font-size:44px!important;letter-spacing:-.02em!important;color:var(--mint-ink);margin-bottom:8px!important}
 @media(max-width:860px){.herogrid{grid-template-columns:1fr;gap:48px}.btn{width:auto;flex:1 1 180px}.proof{gap:20px;flex-wrap:wrap}.big{font-size:52px}}
+
+/* v7 overall look: one dark mood, depth, mint light */
+body{background:var(--dark)}
+.dark.alt{background:#071F1A}
+section+section{border-top:1px solid #ffffff0d}
+.card{background:linear-gradient(180deg,#0E3329,#0A2822);border:1px solid #ffffff14;color:#fff}
+.card p{color:#A9C4BA!important}.card h3{color:#fff}
+.card .price{border-top-color:#ffffff14;color:#8FB1A5}.card .price b{color:var(--mint)}
+.card:hover{box-shadow:0 0 0 1px #5BE3A866,0 30px 60px #00000066}
+.step{border-top-color:var(--mint)}.step .n{color:var(--mint)!important}.step h3{color:#fff}
+.head p,.step p{color:#A9C4BA!important}
+.pt{background:linear-gradient(180deg,#0E3329,#0A2822);border-color:#ffffff14;transition:border-color .3s,transform .3s}.pt:hover{border-color:#5BE3A866;transform:translateY(-4px)}
+.cta{background:radial-gradient(120% 140% at 100% 0%,#14513F,#0A2822 60%);border:1px solid #5BE3A833}
+footer{border-top:1px solid #ffffff14!important;color:#8FB1A5}footer .wrap{color:#8FB1A5!important}
+.eyebrow{color:var(--mint)!important}
+em{color:var(--mint)!important}
+h2 em,.hook em{background:linear-gradient(90deg,var(--mint),#B8F5DA);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.btn-alt{color:#fff!important}
 /* motion */
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes drift{50%{transform:translate(-60px,-40px) scale(1.1)}}
@@ -166,7 +185,7 @@ footer img{height:56px}
   </div></div>
 </div>
 
-<section id="services" class="light"><div class="wrap">
+<section id="services" class="dark alt"><div class="wrap">
   <div class="head"><div class="eyebrow">Services</div><h2>What <em>we build.</em></h2><p class="lead">Fixed price, agreed before we start. Every project begins with a one-page plan.</p></div>
   <div class="grid">
     <a class="card" href="#contact"><img src="img/01_power_apps_desk.png" alt="Power Apps booking desk sample"><div class="b">
@@ -181,7 +200,7 @@ footer img{height:56px}
   </div>
 </div></section>
 
-<section id="how" class="light" style="padding-top:0"><div class="wrap">
+<section id="how" class="dark alt" style="padding-top:0"><div class="wrap">
   <div class="head"><div class="eyebrow">How it works</div><h2>Three steps. <em>No surprises.</em></h2><p class="lead">Process optimization through automation.</p></div>
   <div class="steps">
     <div class="step"><div class="n">01</div><h3>Show us</h3><p>Send your Excel file or a screen recording of the task. Sample data is fine.</p></div>
@@ -200,7 +219,7 @@ footer img{height:56px}
   </div>
 </div></section>
 
-<section id="contact" class="light"><div class="wrap">
+<section id="contact" class="dark alt"><div class="wrap">
   <div class="cta dark">
     <div class="ic"><img src="img/icon.svg" alt="Promptwerk Studio"></div>
     <div>
@@ -214,7 +233,7 @@ footer img{height:56px}
   </div>
 </div></section>
 
-<footer class="light"><div class="wrap"><img src="img/logo.svg" alt="Promptwerk Studio"><span>© 2026 Promptwerk Studio · English and Arabic</span></div></footer>
+<footer class="dark"><div class="wrap"><img src="img/logo_white.svg" alt="Promptwerk Studio"><span>© 2026 Promptwerk Studio · English and Arabic</span></div></footer>
 <a class="badge" href="#" title="Promptwerk Studio"><img src="img/icon.svg" alt="Promptwerk Studio"></a>
 
 <script>
