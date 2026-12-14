@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملف Excel لفحص الطلبات | Promptwerk Studio</title><link rel="icon" href="../../img/icon.svg"><link rel="stylesheet" href="../_style.css"></head><body>
+<header><b>PROMPTWERK STUDIO</b><a href="../">كل الأعمال ←</a></header>
+<main>
+<span class="tag">Excel</span>
+<h1>ملف Excel لفحص الطلبات</h1>
+<p class="lead">يكفي إدخال الكمية والسعر، والملف يحسب الإجمالي ويحدد حالة كل طلب ويحدّث الملخص بنفسه. البيانات تجريبية.</p>
+<p><a class="btn" href="sample_order_check.xlsx" download>تحميل الملف (xlsx)</a></p>
+<h2>معاينة ورقة الطلبات</h2>
+<table><tr><th>Order</th><th>Customer</th><th>Qty</th><th>Unit price</th><th>Total</th><th>Status</th></tr>
+<tr><td>A-1041</td><td>Client 01</td><td>12</td><td>360</td><td>4,320</td><td class="ok">Checked</td></tr>
+<tr><td>A-1042</td><td>Client 02</td><td>5</td><td>230</td><td>1,150</td><td class="ok">Checked</td></tr>
+<tr><td>A-1043</td><td>Client 03</td><td>9</td><td></td><td></td><td class="bad">Missing price</td></tr>
+<tr><td>A-1044</td><td>Client 04</td><td>20</td><td>320</td><td>6,400</td><td class="ok">Checked</td></tr>
+<tr><td>A-1045</td><td>Client 05</td><td>0</td><td>150</td><td>0</td><td class="bad">Check quantity</td></tr>
+<tr><td>A-1046</td><td>Client 06</td><td>7</td><td>410</td><td>2,870</td><td class="ok">Checked</td></tr>
+<tr><td>A-1047</td><td>Client 07</td><td>15</td><td>95</td><td>1,425</td><td class="ok">Checked</td></tr>
+<tr><td>A-1048</td><td>Client 08</td><td>3</td><td></td><td></td><td class="bad">Missing price</td></tr></table>
+<h2>ما بداخل الملف</h2>
+<div class="card"><ul>
+<li>الإجمالي: <code dir="ltr">=IF(OR(C5="",D5=""),"",C5*D5)</code></li>
+<li>الحالة: <code dir="ltr">=IF(D5="","Missing price",IF(C5&lt;=0,"Check quantity","Checked"))</code></li>
+<li>تلوين تلقائي للحالة (أخضر سليم، أحمر يحتاج تصحيح).</li>
+<li>منع إدخال كمية سالبة أو كسرية (Data validation).</li>
+<li>ورقة ملخص: عدد الطلبات، السليمة، التي تحتاج تصحيح، ومجموع قيمة السليمة (COUNTIF و SUMIF).</li>
+</ul></div>
+</main><footer>Promptwerk Studio · promptwerkstudio.com</footer></body></html>

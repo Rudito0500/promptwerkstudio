@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking desk demo | Promptwerk Studio</title>
+<link rel="icon" href="../../img/icon.svg">
+<style>
+:root{--dark:#05201B;--dark2:#0B2E27;--mint:#5BE3A8;--mint-ink:#16A06E;--paper:#F4F8F6;--ink:#05201B;--muted:#55665F;--line:#DDE8E3;--red:#B4231A;--amber:#9A6200}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI",Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:15px}
+header{background:var(--dark);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header b{font-size:18px}header span{color:#BFD6CD;font-size:13px}
+.note{background:#E7F3EE;border-bottom:1px solid var(--line);padding:8px 24px;font-size:13px;color:var(--muted)}
+main{max-width:1100px;margin:0 auto;padding:20px 24px 40px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.kpi small{display:block;color:var(--muted);font-size:12px}.kpi b{font-size:28px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit}
+.chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.btn{background:var(--mint);color:var(--dark);border:0;border-radius:999px;padding:9px 18px;font:600 15px "Segoe UI",sans-serif;cursor:pointer}
+.btn.ghost{background:#fff;border:1px solid var(--line)}
+input,select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+#q{flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#E7F3EE;font-size:13px}
+.st{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.s-To{background:#FFF3D6;color:var(--amber)}.s-Booked{background:#DFF6EC;color:var(--mint-ink)}.s-Late{background:#FBE3E1;color:var(--red)}.s-Done{background:#ECEFEE;color:var(--muted)}
+.wrapt{overflow-x:auto}
+dialog{border:0;border-radius:18px;padding:22px;width:min(420px,92vw)}
+dialog h3{margin-bottom:12px}dialog label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}dialog input,dialog select{width:100%}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.err{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div><b>Truck booking desk</b> <span>· live demo</span></div><a class="btn ghost" href="../">← All works</a></header>
+<div class="note">Working demo with sample data (no real company or customer data). Everything runs in your browser; changes are saved only on this device. Built by Promptwerk Studio as a sample of the booking desks we build in Power Apps.</div>
+<main>
+<div class="kpis">
+ <div class="kpi"><small>Trucks today</small><b id="k1">0</b></div>
+ <div class="kpi"><small>Need action</small><b id="k2">0</b></div>
+ <div class="kpi"><small>Booked</small><b id="k3">0</b></div>
+ <div class="kpi"><small>Late</small><b id="k4">0</b></div>
+</div>
+<div class="bar">
+ <button class="chip on" data-f="All">All</button><button class="chip" data-f="To book">To book</button><button class="chip" data-f="Booked">Booked</button><button class="chip" data-f="Late">Late</button><button class="chip" data-f="Done">Done</button>
+ <input id="q" placeholder="Search container or route…">
+ <button class="btn" id="add">+ Book a truck</button>
+ <button class="btn ghost" id="csv">Export CSV</button>
+ <button class="btn ghost" id="reset">Reset sample</button>
+</div>
+<div class="wrapt"><table><thead><tr><th>Container</th><th>Size</th><th>Route</th><th>Pickup</th><th>Status</th><th>Action</th></tr></thead><tbody id="tb"></tbody></table></div>
+</main>
+<dialog id="dlg"><form method="dialog" id="frm">
+ <h3>Book a truck</h3>
+ <label>Container number (4 letters + 7 digits)</label><input id="fc" placeholder="ABCU1234567" maxlength="11">
+ <label>Size</label><select id="fs"><option>20 GP</option><option>40 GP</option><option>40 HC</option></select>
+ <label>From</label><select id="ff"><option>Port</option><option>Depot</option><option>Warehouse</option><option>Plant</option></select>
+ <label>To</label><select id="ft"><option>Warehouse</option><option>Plant</option><option>Port</option><option>Depot</option></select>
+ <label>Pickup time</label><input id="fp" type="time" value="09:00">
+ <div class="err" id="er"></div>
+ <div class="row"><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn" id="save" value="ok">Save</button></div>
+</form></dialog>
+<footer>Promptwerk Studio · <a href="https://promptwerkstudio.com">promptwerkstudio.com</a></footer>
+<script>
+const SAMPLE=[["MSCU4120387","40 HC","Port","Warehouse","07:30","To book"],["TGHU3881204","20 GP","Port","Plant","08:15","Booked"],["CAIU3712290","40 HC","Depot","Port","06:00","Late"],["SEGU5503318","40 GP","Port","Warehouse","09:45","Booked"],["TCNU8820145","40 HC","Warehouse","Port","10:30","To book"],["GESU6612077","20 GP","Plant","Depot","11:00","Done"],["BMOU2208841","40 GP","Port","Plant","12:15","Booked"]];
+const K="pws_desk_v1";let rows=JSON.parse(localStorage.getItem(K)||"null")||SAMPLE.map(r=>({c:r[0],s:r[1],f:r[2],t:r[3],p:r[4],st:r[5]}));let F="All";
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(K,JSON.stringify(rows))}
+function next(st){return st==="To book"?"Booked":st==="Booked"?"Done":st==="Late"?"Booked":null}
+function render(){const q=$("q").value.trim().toLowerCase();
+ const v=rows.filter(r=>(F==="All"||r.st===F)&&(r.c.toLowerCase().includes(q)||(r.f+" "+r.t).toLowerCase().includes(q)));
+ $("tb").innerHTML=v.map(r=>{const i=rows.indexOf(r),n=next(r.st);return `<tr><td>${r.c}</td><td>${r.s}</td><td>${r.f} → ${r.t}</td><td>${r.p}</td><td><span class="st s-${r.st.split(" ")[0]}">${r.st}</span></td><td>${n?`<button class="chip" data-i="${i}">Mark ${n}</button>`:"—"}</td></tr>`}).join("")||`<tr><td colspan="6" style="color:var(--muted)">No trucks match.</td></tr>`;
+ $("k1").textContent=rows.length;$("k2").textContent=rows.filter(r=>r.st==="To book"||r.st==="Late").length;$("k3").textContent=rows.filter(r=>r.st==="Booked").length;$("k4").textContent=rows.filter(r=>r.st==="Late").length;}
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{F=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));render()});
+$("q").oninput=render;
+$("tb").onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;rows[i].st=next(rows[i].st);save();render()};
+$("add").onclick=()=>{$("er").textContent="";$("fc").value="";$("dlg").showModal()};
+$("save").onclick=e=>{const c=$("fc").value.trim().toUpperCase();
+ if(!/^[A-Z]{4}\d{7}$/.test(c)){e.preventDefault();$("er").textContent="Container number must be 4 letters + 7 digits.";return}
+ if(rows.some(r=>r.c===c&&r.st!=="Done")){e.preventDefault();$("er").textContent="This container already has an open booking.";return}
+ if($("ff").value===$("ft").value){e.preventDefault();$("er").textContent="From and To must be different.";return}
+ rows.unshift({c,s:$("fs").value,f:$("ff").value,t:$("ft").value,p:$("fp").value,st:"To book"});save();render()};
+$("csv").onclick=()=>{const t="Container,Size,From,To,Pickup,Status\n"+rows.map(r=>[r.c,r.s,r.f,r.t,r.p,r.st].join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="bookings.csv";a.click()};
+$("reset").onclick=()=>{localStorage.removeItem(K);location.reload()};
+render();
+</script>
+</body>
+</html>
